@@ -1,0 +1,22 @@
+{
+  "cameras": [
+    {
+      "camera_id": "camera_001",
+      "zones": [
+        {
+          "zone_id": "forbidden_area",
+          "kind": "polygon",
+          "points": [[0.70, 0.10], [0.95, 0.10], [0.95, 0.90], [0.70, 0.90]],
+          "behaviors": ["boundary_crossing"]
+        },
+        {
+          "zone_id": "equipment_area",
+          "kind": "polygon",
+          "points": [[0.10, 0.15], [0.68, 0.15], [0.68, 0.95], [0.10, 0.95]],
+          "behaviors": ["loitering", "prolonged_stay"]
+        }
+      ]
+    }
+  ]
+}
+

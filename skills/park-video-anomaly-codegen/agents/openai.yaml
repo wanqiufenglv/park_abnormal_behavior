@@ -1,0 +1,6 @@
+interface:
+  display_name: "园区视频异常分析代码生成"
+  short_description: "生成园区越界、徘徊、逗留视频识别与训练数据处理工程代码"
+  default_prompt: "使用 $park-video-anomaly-codegen 生成园区监控视频异常行为分析项目代码。"
+policy:
+  allow_implicit_invocation: true

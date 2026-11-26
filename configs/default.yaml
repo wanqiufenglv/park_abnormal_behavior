@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "sampling": {
+    "coarse_fps": 1.0,
+    "fine_fps": 4.0,
+    "context_frames": 4,
+    "jpeg_quality": 85,
+    "max_image_side": 1280
+  },
+  "clips": {
+    "pre_roll_seconds": 5.0,
+    "post_roll_seconds": 5.0,
+    "video_codec": "libx264"
+  },
+  "thresholds": {
+    "boundary_seconds": 2.0,
+    "boundary_min_observations": 3,
+    "boundary_hysteresis_ratio": 0.01,
+    "loitering_window_seconds": 60.0,
+    "loitering_presence_ratio": 0.8,
+    "loitering_direction_changes": 3,
+    "loitering_path_displacement_ratio": 2.5,
+    "loitering_revisit_count": 3,
+    "stay_window_seconds": 120.0,
+    "stay_presence_ratio": 0.8,
+    "stay_max_diameter_ratio": 0.1,
+    "stay_max_speed_ratio_per_second": 0.01,
+    "missing_tolerance_seconds": 10.0
+  },
+  "pipeline": {
+    "video_workers": 2,
+    "queue_size": 8,
+    "checkpoint_every_frames": 1,
+    "infer_label_from_parent": true
+  },
+  "vlm_pool": {
+    "strategy": "least_busy_weighted_fallback",
+    "fallback": {
+      "enabled": true,
+      "max_attempts": 2,
+      "cooldown_seconds": 300
+    },
+    "providers": [
+      {
+        "name": "fx_q3_235",
+        "url": "https://mcc-pre.3xmt.com/gateway/ai-service/v1/chat/completions",
+        "model": "fx-q3-235",
+        "api_key": "sk-2h1RwMjqYcdh6F5Fs5",
+        "stream": false,
+        "temperature": 0.4,
+        "max_tokens": 8192,
+        "timeout": 240,
+        "chat_template_kwargs": {"enable_thinking": false},
+        "capabilities": ["text", "image"],
+        "task_types": ["frame_observation", "event_verification", "quality_review"],
+        "weight": 1,
+        "max_concurrency": 4,
+        "adapter": "park_anomaly.model_pool:OpenAICompatibleAdapter"
+      },
+      {
+        "name": "Qwen3.8-27B",
+        "url": "http://192.168.78.36:3012/v1/chat/completions",
+        "model": "Qwen3.8-27B",
+        "api_key": "sk-bveYeVn6NAdRRElTWCqhtyJbkTL5XwweedczV9FJ05kDqhqX",
+        "stream": false,
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "timeout": 240,
+        "chat_template_kwargs": {"enable_thinking": false},
+        "capabilities": ["text", "image"],
+        "task_types": ["frame_observation", "event_verification", "quality_review"],
+        "weight": 1,
+        "max_concurrency": 4,
+        "adapter": "park_anomaly.model_pool:OpenAICompatibleAdapter"
+      }
+    ]
+  },
+  "cameras": [
+    {
+      "camera_id": "default",
+      "zones": [
+        {
+          "zone_id": "restricted_right",
+          "kind": "polygon",
+          "points": [[0.72, 0.0], [1.0, 0.0], [1.0, 1.0], [0.72, 1.0]],
+          "behaviors": ["boundary_crossing"]
+        },
+        {
+          "zone_id": "monitoring_area",
+          "kind": "polygon",
+          "points": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+          "behaviors": ["loitering", "prolonged_stay"]
+        }
+      ]
+    }
+  ]
+}

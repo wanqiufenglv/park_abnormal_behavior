@@ -1,0 +1,18 @@
+{
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "warnings": 0,
+  "route_counts": {
+    "boundary_crossing": 1,
+    "loitering": 0,
+    "prolonged_stay": 0
+  },
+  "issue_counts": {},
+  "issues": [],
+  "reference_agreement": {
+    "compared": 1,
+    "matched": 1,
+    "accuracy": 1.0
+  }
+}
